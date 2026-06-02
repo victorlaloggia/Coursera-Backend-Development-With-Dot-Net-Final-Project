@@ -1,0 +1,87 @@
+@UserManagaementAPI_HostAddress = http://localhost:5102
+@AdminApiKey = sk_test_admin_1234567890abcdef
+@UserApiKey = sk_test_user_abcdefghijklmnop
+@BearerToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo.token
+
+### Get all users (with API Key authentication)
+GET {{UserManagaementAPI_HostAddress}}/api/users
+Authorization: ApiKey {{AdminApiKey}}
+Accept: application/json
+
+### Get all users (with Bearer token authentication)
+GET {{UserManagaementAPI_HostAddress}}/api/users
+Authorization: Bearer {{BearerToken}}
+Accept: application/json
+
+### Get all users (without authentication - will fail if auth is enabled)
+GET {{UserManagaementAPI_HostAddress}}/api/users
+Accept: application/json
+
+### Get user by ID (authenticated)
+GET {{UserManagaementAPI_HostAddress}}/api/users/1
+Authorization: ApiKey {{AdminApiKey}}
+Accept: application/json
+
+### Create a new user (with Admin API Key)
+POST {{UserManagaementAPI_HostAddress}}/api/users
+Authorization: ApiKey {{AdminApiKey}}
+Content-Type: application/json
+
+{
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com"
+}
+
+### Create a new user (with User API Key - will fail if admin-only)
+POST {{UserManagaementAPI_HostAddress}}/api/users
+Authorization: ApiKey {{UserApiKey}}
+Content-Type: application/json
+
+{
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com"
+}
+
+### Create another user (authenticated)
+POST {{UserManagaementAPI_HostAddress}}/api/users
+Authorization: ApiKey {{AdminApiKey}}
+Content-Type: application/json
+
+{
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane.smith@example.com"
+}
+
+### Update an existing user (authenticated)
+PUT {{UserManagaementAPI_HostAddress}}/api/users/1
+Authorization: ApiKey {{AdminApiKey}}
+Content-Type: application/json
+
+{
+    "firstName": "Jonathan",
+    "lastName": "Doe",
+    "email": "jonathan.doe@example.com"
+}
+
+### Partial update (only first name, authenticated)
+PUT {{UserManagaementAPI_HostAddress}}/api/users/1
+Authorization: ApiKey {{AdminApiKey}}
+Content-Type: application/json
+
+{
+    "firstName": "Johnny"
+}
+
+### Delete a user (authenticated)
+DELETE {{UserManagaementAPI_HostAddress}}/api/users/1
+Authorization: ApiKey {{AdminApiKey}}
+
+### Try to get deleted user (authenticated, should return 404)
+GET {{UserManagaementAPI_HostAddress}}/api/users/1
+Authorization: ApiKey {{AdminApiKey}}
+Accept: application/json
+
+###

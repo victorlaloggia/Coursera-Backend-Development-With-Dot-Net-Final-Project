@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "47nFgFS/pOM=",
+  "success": true,
+  "projectFilePath": "/Users/theogeniousfrigid/Development/dotNetCore/Coursera/Back-End-Development-with-.NET/Writing and Enhancing API Code with Copilot/UserManagaementAPI/UserManagaementAPI.csproj",
+  "expectedPackageFiles": [
+    "/Users/theogeniousfrigid/.nuget/packages/microsoft.aspnetcore.openapi/10.0.8/microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512",
+    "/Users/theogeniousfrigid/.nuget/packages/microsoft.openapi/2.0.0/microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
